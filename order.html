@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Bondi Spirit World</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top bar to match the rest of the site -->
+  <div class="top-bar">
+    <div>Easy returns & 30‑day exchanges</div>
+    <div>Free shipping on orders over $75</div>
+    <div>Secure checkout</div>
+  </div>
+  <header>
+    <!-- Brand logo added to maintain consistency across pages -->
+    <img src="images/logo.png" alt="Bondi Spirit World logo" class="logo" />
+    <h1>Manual Checkout (Fallback)</h1>
+    <p>
+      Our preferred checkout method is Amazon Pay for a secure, one‑click purchase.
+      If you’re unable to use Amazon Pay, please complete the form below and our
+      team will place your order for you.
+    </p>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faq.html">FAQ/Returns</a></li>
+    </ul>
+  </nav>
+
+  <section class="order-form-section">
+    <div class="order-form">
+      <h2>Your Order</h2>
+      <p>You are ordering: <strong id="productDisplay"></strong></p>
+      <!--
+        This form will email the order details to your store.
+        Replace the action attribute with your own email or form‑processing endpoint.
+        For example, you can use Formspree (https://formspree.io/) or another service.
+      -->
+      <form method="POST" action="mailto:orders@bondispiritworld.com" enctype="text/plain">
+        <input type="hidden" name="Product" id="product-name" value="" />
+        <label for="customer-name">Name</label>
+        <input type="text" id="customer-name" name="Name" required />
+        <label for="customer-email">Email</label>
+        <input type="email" id="customer-email" name="Email" required />
+        <label for="customer-address">Shipping Address</label>
+        <textarea id="customer-address" name="Address" rows="4" required></textarea>
+        <label for="customer-size">Size</label>
+        <select id="customer-size" name="Size" required>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+        </select>
+        <label for="customer-notes">Additional notes (optional)</label>
+        <textarea id="customer-notes" name="Notes" rows="3"></textarea>
+        <button type="submit" class="buy-button">Place Order</button>
+      </form>
+      <p class="small-print">By placing your order, you agree to our terms and conditions.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Bondi Spirit World. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Populate the product name from the query parameter
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const product = params.get('product') || '';
+      // Decode any encoded spaces and special characters
+      const decoded = decodeURIComponent(product.replace(/\+/g, ' '));
+      document.getElementById('productDisplay').textContent = decoded;
+      document.getElementById('product-name').value = decoded;
+    })();
+  </script>
+</body>
+</html>

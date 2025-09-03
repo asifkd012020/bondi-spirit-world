@@ -1,0 +1,368 @@
+/* Basic styling for Bondi Spirit World preview site */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  background: #fdfdfd;
+  color: #222;
+}
+
+header {
+  background: #f7f7f7;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+}
+
+header p {
+  margin: 5px 0 0;
+  font-size: 1rem;
+  color: #666;
+}
+
+/* Logo styling for the header */
+.logo {
+  width: 80px;
+  height: auto;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+/* Top bar similar to ECHT site with shipping/returns info */
+/*
+ * Colour palette update
+ *
+ * The site now uses a deep blue palette inspired by the new Bondi Spirit World logo.  
+ * Top bar, navigation and call‑to‑action elements all share the same primary hue (#013668), 
+ * while hover states use a slightly lighter tone (#0a4f86).  The white text remains for 
+ * legibility and contrast.  These colours harmonise with the logo’s blue and yellow
+ * accents for a cohesive brand identity.
+ */
+
+.top-bar {
+  background: #013668;
+  color: #fff;
+  font-size: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  padding: 5px 10px;
+}
+.top-bar div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+nav {
+  background: #013668;
+  color: #fff;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin: 0;
+}
+
+nav ul li a {
+  display: block;
+  padding: 12px 18px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+nav ul li a:hover {
+  background: #0a4f86;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  gap: 20px;
+}
+
+.hero img {
+  max-width: 500px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.hero-text {
+  max-width: 500px;
+}
+
+.hero-text h2 {
+  margin-top: 0;
+  font-size: 1.8rem;
+}
+
+/*
+ * Category grid
+ *
+ * Switch to a CSS grid for the categories section to ensure products are evenly
+ * distributed across rows on larger screens and gracefully stack on mobile.
+ * Each card maintains a minimum width of 280px while expanding to fill
+ * available space.  A consistent gap keeps the grid airy and balanced.
+ */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.category {
+  flex: 1 1 280px;
+  text-align: center;
+}
+
+.category img {
+  width: 100%;
+  /*
+   * Constrain the height of category thumbnails so that large product images
+   * don't distort the layout. A fixed height with object-fit: cover ensures
+   * uniform cards across the grid without stretching or overflowing.
+   */
+  height: 280px;
+  border-radius: 8px;
+  /*
+   * Show the entire product in the category thumbnails by using object-fit: contain.
+   * The images will shrink to fit within the fixed height while maintaining aspect ratio.
+   * A neutral background colour ensures empty space blends with the card.
+   */
+  object-fit: contain;
+  background-color: #f9f9f9;
+}
+
+.category h3 {
+  margin: 10px 0 0;
+  font-size: 1rem;
+}
+
+.category a {
+  text-decoration: none;
+  color: #0073e6;
+}
+
+/* Product layout inspired by ECHT: gallery and details side by side */
+.product {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.product h1 {
+  margin-top: 0;
+}
+
+/* Display product images side by side with details.  The thumbnails sit in a
+   narrow column on the left and the main image takes up the remaining space. */
+.gallery {
+  display: flex;
+  gap: 15px;
+  flex: 1 1 50%;
+}
+
+/* Column of small thumbnails on the left */
+.gallery .thumbnails {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 0 0 80px;
+}
+
+.gallery .thumbnails img {
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  cursor: default;
+}
+
+/* Main large product image */
+.gallery .main-image {
+  flex: 1 1 auto;
+}
+
+/* Main product image should not stretch beyond its natural resolution on large screens */
+.gallery .main-image img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 8px;
+  /*
+   * Maintain the full product visibility in the main gallery image by using object-fit: contain.
+   * This prevents cropping important parts of the outfit while keeping aspect ratio.
+   */
+  object-fit: contain;
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 768px) {
+  /* Stack gallery and details vertically on narrow screens */
+  .product {
+    flex-direction: column;
+  }
+  .gallery,
+  .details {
+    width: 100%;
+  }
+  .gallery .main-image img {
+    max-width: 100%;
+  }
+}
+
+/* Details sit beside the gallery on larger screens */
+.details {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  flex: 1 1 50%;
+}
+
+/* Price styling */
+.details .price {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+/* Star rating styling */
+.details .rating {
+  color: #f5a623;
+  margin: 5px 0;
+}
+
+/* Size selector */
+.details select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  font-size: 1rem;
+}
+
+.details ul {
+  padding-left: 20px;
+}
+
+/* Call‑to‑action buttons now use the brand’s deep blue colour.  A hover state lightens the shade
+   to subtly communicate interactivity. */
+
+/*
+ * Primary call‑to‑action styling
+ *
+ * To deliver a more premium, one‑click purchasing experience reminiscent of the
+ * familiar Amazon checkout, the buy buttons now adopt a warm golden hue. The
+ * tone (#ff9900) evokes trust and stands out against the deep blue palette,
+ * while the hover state (#e68a00) offers a subtle cue that the button is
+ * interactive.  The styling remains full‑width for prominence on product
+ * pages and adapts seamlessly on mobile.
+ */
+.buy-button {
+  display: inline-block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  background: #ff9900;
+  color: #111;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.buy-button:hover {
+  background: #e68a00;
+}
+
+/* Checkout form styling */
+.order-form-section {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.order-form {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.order-form h2 {
+  margin-top: 0;
+}
+
+.order-form input,
+.order-form textarea,
+.order-form select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+/* Checkout form button updated to match the new brand colours */
+/* Checkout form button uses the same golden hue for a consistent call‑to‑action */
+.order-form button {
+  width: 100%;
+  padding: 14px;
+  background: #ff9900;
+  color: #111;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.order-form button:hover {
+  background: #e68a00;
+}
+
+.order-form .small-print {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 10px;
+}
+
+footer {
+  background: #013668;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .gallery img {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+}
